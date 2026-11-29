@@ -1,0 +1,21 @@
+.board{display:grid;gap:14px}
+.col{display:none}
+.col.active{display:block}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;padding:9px 4px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);font-weight:700;font-size:13px;color:var(--mute);transition:all var(--dur) var(--ease)}
+.tabs button.on{background:var(--pri);border-color:var(--pri);color:#fff;transform:translateY(-2px)}
+.col h3{display:none;font-size:15px;margin-bottom:10px}
+.quick{display:flex;gap:8px;margin-bottom:12px}
+.task{display:flex;gap:11px;align-items:flex-start;margin-bottom:9px;animation:fadeUp .4s var(--ease) both;transition:transform .3s var(--ease),opacity .3s}
+.task.out{transform:translateX(50px);opacity:0}
+.tick{width:23px;height:23px;border-radius:7px;border:2px solid var(--pri);flex:none;margin-top:1px;display:grid;place-items:center;color:#fff;font-size:13px;transition:all .25s var(--ease)}
+.tick:hover{background:color-mix(in srgb,var(--pri) 22%,transparent)}
+.task.done .tick{background:var(--ok);border-color:var(--ok);animation:pop .35s var(--ease)}
+.task.done .title{text-decoration:line-through;opacity:.55}
+.task.cancel .title{opacity:.5}
+.title{font-weight:600;font-size:14.5px;overflow-wrap:anywhere}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px;font-size:11.5px;color:var(--mute);align-items:center}
+@media (min-width:900px){
+  .board{grid-template-columns:repeat(3,1fr);align-items:start}
+  .col{display:block}.col h3{display:block}.tabs{display:none}
+}

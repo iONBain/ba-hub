@@ -1,0 +1,18 @@
+/* Design tokens: "Paper & Ink". Light by default, dark via OS or [data-theme]. */
+:root {
+  --bg:#F7F3EB; --card:#FFFDF8; --ink:#23201B; --mute:#847C6E; --line:#E3DBCA;
+  --pri:#B5482A; --pri-ink:#fff; --acc:#2F5D50; --ok:#2F5D50; --warn:#C98A12; --bad:#B5482A;
+  --hero:linear-gradient(135deg,#23201B,#3C352B); --hero-ink:#F7F3EB;
+  --r:10px; --r-lg:16px; --shadow:0 1px 0 #D8D0BF, 0 8px 22px rgba(60,45,20,.07);
+  --head:'Fraunces',Georgia,serif; --body:'Inter Tight','Segoe UI',system-ui,sans-serif;
+  --grain:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyMjAnIGhlaWdodD0nMjIwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nLjgnIG51bU9jdGF2ZXM9JzMnIHN0aXRjaFRpbGVzPSdzdGl0Y2gnLz48ZmVDb2xvck1hdHJpeCB2YWx1ZXM9JzAgMCAwIDAgLjM1ICAwIDAgMCAwIC4yOCAgMCAwIDAgMCAuMTggIDAgMCAwIC4wOSAwJy8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEwMCUnIGhlaWdodD0nMTAwJScgZmlsdGVyPSd1cmwoI24pJy8+PC9zdmc+"); --fibre:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0MDAnIGhlaWdodD0nNDAwJz48ZmlsdGVyIGlkPSdmJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nLjAxMiAuNScgbnVtT2N0YXZlcz0nMicgc2VlZD0nNCcvPjxmZUNvbG9yTWF0cml4IHZhbHVlcz0nMCAwIDAgMCAuNSAgMCAwIDAgMCAuNCAgMCAwIDAgMCAuMjUgIDAgMCAwIC4wNiAwJy8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEwMCUnIGhlaWdodD0nMTAwJScgZmlsdGVyPSd1cmwoI2YpJy8+PC9zdmc+");
+  --ease:cubic-bezier(.2,.8,.2,1); --dur:.28s;
+  --c1:#B5482A; --c2:#2F5D50; --c3:#D9822B; --c4:#5C6E91; --c5:#8A5A83; --c6:#7A8B3A; --c7:#A8574B; --c8:#4F8A8B;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#1B1915; --card:#25221D; --ink:#F1EBDD; --mute:#A39A88; --line:#38342C;
+  --pri:#E0714C; --acc:#6FB39F; --ok:#6FB39F; --warn:#E8B04A; --bad:#EE7C66;
+  --hero:linear-gradient(135deg,#2E2A22,#3E372B); --shadow:0 1px 0 #111, 0 8px 22px rgba(0,0,0,.35); } }
+:root[data-theme="dark"] { --bg:#1B1915; --card:#25221D; --ink:#F1EBDD; --mute:#A39A88; --line:#38342C;
+  --pri:#E0714C; --acc:#6FB39F; --ok:#6FB39F; --warn:#E8B04A; --bad:#EE7C66;
+  --hero:linear-gradient(135deg,#2E2A22,#3E372B); --shadow:0 1px 0 #111, 0 8px 22px rgba(0,0,0,.35); }
+@media (prefers-reduced-motion: reduce) { :root { --dur:0s; } *,*::before,*::after { animation:none !important; transition:none !important; } }

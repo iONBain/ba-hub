@@ -1,0 +1,9 @@
+.month{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.month b{font:600 19px var(--head)}
+.tx{display:flex;align-items:center;gap:11px;padding:10px 0;cursor:pointer}
+.tx+.tx{border-top:1px solid var(--line)}
+.tx .dot{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:17px;background:color-mix(in srgb,var(--ink) 7%,transparent);flex:none}
+.tx .m{font-weight:600;font-size:14px}
+.tx .amt{margin-inline-start:auto;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tx .rev{border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-size:12px;font-weight:700;color:var(--ok)}
+.tx.new .m::after{content:"NEW";margin-inline-start:7px;font-size:9.5px;padding:2px 6px;border-radius:99px;background:var(--warn);color:#fff;vertical-align:middle}
