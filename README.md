@@ -8,7 +8,7 @@ Free stack: **GitHub Pages** (UI) + **Google Sheets + Apps Script** (data/API) +
 index.html, manifest.webmanifest, sw.js
 css/   tokens (theme) · base (shell) · components · one file per page
 js/    main (router) · lib (Preact+htm) · config · api · store · ui · schema
-js/modules/  home · tasks · spends · money (investments + cards) · links · settings
+js/modules/  home · tasks · spends · money (investments + cards) · notes · settings
 apps-script/ Config · Code (router) · Crud · Sms (parser) · Setup
 docs/  SETUP.md (deploy steps) · MACRODROID.md (SMS automation)
 ```
@@ -21,8 +21,8 @@ No build step: Preact and htm load as ES modules from a CDN and are cached by th
 4. Register it in `js/main.js` ROUTES and add the file to `SHELL` in `sw.js`.
 
 ## Security notes
-- Passwords stay in Microsoft Authenticator. The hub stores only links and login *hints*.
-- Cards: only nickname, last 4, dates. Never full number, CVV or PIN.
+- Passwords stay in Microsoft Authenticator. Notes should hold links and login *hints*, not passwords.
+- Cards: number + CVV are AES-GCM encrypted in the browser with your passphrase (js/crypto.js); the Sheet holds only the encrypted blob. No PIN field by design. Lose the passphrase = data is unrecoverable.
 - The API is protected by a secret token (kept in Script Properties; entered once per device).
   Treat the web app URL + token like a password. Use `rotateToken()` if either leaks.
 - Bump `VERSION` in `sw.js` whenever you deploy changes so devices refresh.

@@ -54,12 +54,17 @@ export function Bars({ data, format = inr }) {
 }
 
 export function Modal({ title, onClose, children }) {
-  useEffect(() => { const k = (e) => e.key === 'Escape' && onClose(); window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, []);
+  useEffect(() => {
+    const k = (e) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', k); document.body.classList.add('modal-open');
+    return () => { window.removeEventListener('keydown', k); document.body.classList.remove('modal-open'); };
+  }, []);
   return html`<div class="overlay" onClick=${(e) => e.target === e.currentTarget && onClose()}><div class="modal"><h2>${title}</h2>${children}</div></div>`;
 }
 
 // Schema-driven form. `initial` is merged back so hidden columns (e.g. raw_sms) survive edits.
-export function FormModal({ title, fields, initial = {}, onSave, onDelete, onClose }) {
+// extra: optional component rendered under the fields (gets v, set, initial). beforeSave: async (out, initial) => out.
+export function FormModal({ title, fields, initial = {}, onSave, onDelete, onClose, extra, beforeSave }) {
   const [v, setV] = useState(() => {
     const o = { ...initial };
     for (const f of fields) if (o[f.key] === undefined || o[f.key] === '') o[f.key] = f.default ?? (f.type === 'checkbox' ? false : f.type === 'datetime' ? nowLocal() : '');
@@ -69,14 +74,15 @@ export function FormModal({ title, fields, initial = {}, onSave, onDelete, onClo
   const first = useRef();
   useEffect(() => first.current && first.current.focus(), []);
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    const out = { ...v };
+    let out = { ...v };
     for (const f of fields) {
       if (f.type === 'number') out[f.key] = v[f.key] === '' ? '' : Number(v[f.key]);
       if (f.type === 'date') out[f.key] = d10(v[f.key]);
       if (f.type === 'datetime') out[f.key] = String(v[f.key]).slice(0, 16);
     }
+    try { if (beforeSave) out = await beforeSave(out, initial); } catch (err) { toast(err.message, 'error'); return; }
     onSave(out); onClose();
   };
   const del = () => { if (confirm('Delete this item permanently?')) { onDelete(initial.id); onClose(); } };
@@ -85,6 +91,11 @@ export function FormModal({ title, fields, initial = {}, onSave, onDelete, onClo
     const val = v[f.key] ?? '';
     const common = { class: f.type === 'textarea' ? 'textarea' : 'input', required: f.required, value: val, onInput: (e) => set(f.key, e.target.value) };
     if (f.type === 'select') return html`<select class="select" value=${val} onChange=${(e) => set(f.key, e.target.value)}>${f.options.map((o) => html`<option value=${o}>${o}</option>`)}</select>`;
+    if (f.type === 'tags') {
+      const sel = String(val).split(',').map((x) => x.trim()).filter(Boolean);
+      const flip = (o) => set(f.key, (sel.includes(o) ? sel.filter((x) => x !== o) : [...sel, o]).join(', '));
+      return html`<div class="chips">${f.options.map((o) => html`<button type="button" key=${o} class="chip ${sel.includes(o) ? 'on' : ''}" onClick=${() => flip(o)}>${o}</button>`)}</div>`;
+    }
     if (f.type === 'textarea') return html`<textarea ...${common}></textarea>`;
     if (f.type === 'checkbox') return html`<label class="check"><input type="checkbox" checked=${!!val} onChange=${(e) => set(f.key, e.target.checked)} /> ${f.label}</label>`;
     const type = { number: 'number', date: 'date', datetime: 'datetime-local', url: 'url' }[f.type] || 'text';
@@ -93,6 +104,7 @@ export function FormModal({ title, fields, initial = {}, onSave, onDelete, onClo
   };
   return html`<${Modal} title=${title} onClose=${onClose}><form onSubmit=${submit}>
     ${fields.map((f, i) => html`<div class="field" key=${f.key}>${f.type !== 'checkbox' && html`<label>${f.label}</label>`}${input(f, i)}</div>`)}
+    ${extra && html`<${extra} v=${v} set=${set} initial=${initial} />`}
     <div class="actions">${initial.id && onDelete && html`<button type="button" class="btn bad" onClick=${del}>Delete</button>`}
       <button type="button" class="btn" onClick=${onClose}>Cancel</button><button class="btn pri">Save</button></div></form><//>`;
 }

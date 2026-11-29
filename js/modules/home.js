@@ -8,7 +8,7 @@ import { daysToDay } from './cards.js';
 
 export default function Home({ go }) {
   const spends = useCollection('Spends').rows, tasks = useCollection('Tasks').rows;
-  const inv = useCollection('Investments').rows, cards = useCollection('Cards').rows, links = useCollection('Links').rows;
+  const inv = useCollection('Investments').rows, cards = useCollection('Cards').rows, notes = useCollection('Notes').rows;
   const { budget } = getConfig();
   const d = useMemo(() => {
     const m = monthKey(nowLocal());
@@ -33,7 +33,7 @@ export default function Home({ go }) {
       <a class="card tile click" href="#/money"><div class="ico">📈</div><b><${CountUp} value=${d.cur} /></b><span>Portfolio · <em class=${d.pct >= 0 ? 'pos' : 'neg'} style="font-style:normal">${d.pct >= 0 ? '▲' : '▼'} ${Math.abs(d.pct).toFixed(1)}%</em></span></a>
       <a class="card tile click" href="#/tasks"><div class="ico">✅</div><b>${d.due.length} due</b><span>${d.open.length} open tasks</span></a>
       <a class="card tile click" href="#/money"><div class="ico">💳</div><b>${d.bill ? (d.bill.n === 0 ? 'Today' : d.bill.n + ' days') : '—'}</b><span>${d.bill ? d.bill.c.nickname + ' bill due' : 'No card dues'}</span></a>
-      <a class="card tile click" href="#/links"><div class="ico">🔗</div><b>${links.length}</b><span>Saved links</span></a></div>
+      <a class="card tile click" href="#/notes"><div class="ico">🗒️</div><b>${notes.length}</b><span>Notes</span></a></div>
     <div class="two">
       <div class="card"><h3>Where it went</h3>${d.cats.length ? html`<${Donut} data=${d.cats} />` : html`<span class="mute small">No spends yet this month</span>`}</div>
       <div class="card"><h3>Latest spends</h3>${d.latest.length ? d.latest.map((r) => html`<div class="item" key=${r.id}><span>${SPEND_ICON[r.category] || '✨'}</span><span>${r.merchant || r.category}</span>

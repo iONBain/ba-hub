@@ -2,7 +2,7 @@
 const opts = (s) => s.split(',').map((x) => x.trim());
 
 export const CATEGORIES = {
-  link: opts('Banking,Investments,Government,Work,Utilities,Shopping,Learning,Others'),
+  note: opts('Banking,Investments,Insurance,Government,Work,Utilities,Shopping,Travel,Learning,Login,Link,ID / Number,Personal,Important'),
   task: opts('Personal,Work,Finance,Health,Hub,Others'),
   spend: opts('Food,Groceries,Travel,Fuel,Bills,Rent/EMI,Shopping,Health,Entertainment,Investments,Transfers,Others'),
   invest: opts('Mutual Fund,Stock,FD,PPF,EPF,NPS,Gold,Crypto,Insurance,Other'),
@@ -19,12 +19,10 @@ export const TASK_FIELDS = [
   { key: 'recurring', label: 'Repeat', type: 'select', options: ['None', 'Daily', 'Weekly', 'Monthly'], default: 'None' },
   { key: 'notes', label: 'Notes', type: 'textarea' },
 ];
-export const LINK_FIELDS = [
+export const NOTE_FIELDS = [
   { key: 'title', label: 'Title', type: 'text', required: true },
-  { key: 'url', label: 'URL', type: 'url', required: true },
-  { key: 'category', label: 'Category', type: 'select', options: CATEGORIES.link, default: 'Others' },
-  { key: 'login_hint', label: 'Login hint (never the password)', type: 'text' },
-  { key: 'tags', label: 'Tags', type: 'text' },
+  { key: 'value', label: 'Value (link, ID, number, text…)', type: 'textarea', required: true },
+  { key: 'tags', label: 'Tags', type: 'tags', options: CATEGORIES.note },
   { key: 'notes', label: 'Notes', type: 'textarea' },
   { key: 'pinned', label: 'Pin to top', type: 'checkbox' },
 ];
@@ -42,12 +40,13 @@ export const INVEST_FIELDS = [
   { key: 'nominee', label: 'Nominee', type: 'text' },
   { key: 'notes', label: 'Notes', type: 'textarea' },
 ];
+// Card number + CVV are NOT here: they are encrypted in the browser (see modules/cards.js) and stored in `secure`.
 export const CARD_FIELDS = [
   { key: 'nickname', label: 'Nickname', type: 'text', required: true },
   { key: 'bank', label: 'Bank', type: 'text' },
   { key: 'network', label: 'Network', type: 'select', options: ['Visa', 'Mastercard', 'RuPay', 'Amex', 'Other'], default: 'Visa' },
-  { key: 'last4', label: 'Last 4 digits only', type: 'text', required: true, maxlength: 4 },
   { key: 'type', label: 'Type', type: 'select', options: ['Credit', 'Debit'], default: 'Credit' },
+  { key: 'holder', label: 'Name on card', type: 'text' },
   { key: 'expiry', label: 'Expiry (MM/YY)', type: 'text' },
   { key: 'limit', label: 'Limit (₹)', type: 'number' },
   { key: 'bill_day', label: 'Bill day of month', type: 'number' },

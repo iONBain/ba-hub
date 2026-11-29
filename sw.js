@@ -1,11 +1,11 @@
 // Service worker: offline shell + stale-while-revalidate for static assets/CDN.
 // API calls (Apps Script) are never cached here; the app caches data itself.
-const VERSION = 'hub-v1';
+const VERSION = 'hub-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon.svg',
   'css/tokens.css', 'css/base.css', 'css/components.css', 'css/home.css', 'css/tasks.css',
-  'css/links.css', 'css/money.css', 'css/spends.css',
-  'js/main.js', 'js/lib.js', 'js/config.js', 'js/api.js', 'js/store.js', 'js/ui.js', 'js/schema.js',
-  'js/modules/home.js', 'js/modules/tasks.js', 'js/modules/links.js', 'js/modules/money.js',
+  'css/notes.css', 'css/money.css', 'css/spends.css',
+  'js/main.js', 'js/lib.js', 'js/config.js', 'js/api.js', 'js/store.js', 'js/ui.js', 'js/schema.js', 'js/crypto.js',
+  'js/modules/home.js', 'js/modules/tasks.js', 'js/modules/notes.js', 'js/modules/money.js',
   'js/modules/investments.js', 'js/modules/cards.js', 'js/modules/spends.js', 'js/modules/settings.js'];
 
 self.addEventListener('install', (e) => {

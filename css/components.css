@@ -40,15 +40,18 @@
 .toolbar>*{flex:1;min-width:120px}
 
 /* Modal */
-.overlay{position:fixed;inset:0;background:rgba(20,15,5,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center;animation:fade .2s both}
-.modal{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:var(--bg);background-image:var(--grain);border-radius:var(--r-lg) var(--r-lg) 0 0;padding:18px 18px 24px;animation:sheet .35s var(--ease) both}
+.overlay{position:fixed;inset:0;height:100vh;height:100dvh;background:rgba(20,15,5,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center;animation:fade .2s both}
+.modal{width:100%;max-width:520px;max-height:94vh;max-height:94dvh;overflow:auto;overscroll-behavior:contain;background:var(--bg);background-image:var(--grain);border-radius:var(--r-lg) var(--r-lg) 0 0;padding:18px 18px calc(8px + env(safe-area-inset-bottom));animation:sheet .35s var(--ease) both}
 @media (min-width:700px){.overlay{align-items:center}.modal{border-radius:var(--r-lg)}}
 .modal h2{font-size:22px;margin-bottom:14px}
 .field{margin-bottom:12px}
+.secure{border:1px dashed var(--pri);border-radius:var(--r);padding:12px;margin-bottom:12px;background:color-mix(in srgb,var(--pri) 5%,transparent)}
+.secure h4{font:600 15px var(--head);margin-bottom:8px}
+.inline{display:flex;gap:6px}
 .field label{display:block;font-size:12px;font-weight:700;color:var(--mute);margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em}
 .check{display:flex;align-items:center;gap:8px;font-weight:600}
 .check input{width:18px;height:18px;accent-color:var(--pri)}
-.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.actions{display:flex;gap:8px;justify-content:flex-end;margin:16px -18px 0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line)}
 .actions .btn.bad{margin-inline-end:auto}
 
 /* Charts */
